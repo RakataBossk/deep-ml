@@ -10,12 +10,12 @@ def k_means_clustering(points: list[tuple[float, ...]], k: int, initial_centroid
 
       euclidian_distance = np.linalg.norm(points_copy[:, None, :]- centroids[None, :, :], axis=2)
 
-      assigne = np.argmin(euclidian_distance, axis=1)
+      idx = np.argmin(euclidian_distance, axis=1)
 
       new_centroids = np.zeros_like(centroids)
 
       for i in range(k):
-        cluster_points = points_copy[assigne == i]
+        cluster_points = points_copy[idx == i]
 
         if len(cluster_points) > 0:
           new_centroids[i] = np.mean(cluster_points, axis=0)
